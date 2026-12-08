@@ -23,7 +23,7 @@ while getopts ":t:c:p:" opt; do
   case $opt in
     t)
       timeout=$OPTARG
-      if ! echo "$timeout" | grep -qE '^[0-9]+$'; then
+      if [[ ! "$timeout" =~ ^[0-9]+$ ]]; then
         echo "Invalid timeout number: $timeout" >&2
         exit 1
       fi
